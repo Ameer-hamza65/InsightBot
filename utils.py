@@ -12,7 +12,7 @@ def read_csv(file_path):
             return None, None, None, 'Unsupported file format'
         
         for col in df.select_dtypes(include=['object']):
-            df['col']=df['col'].astype(str).replace({r'"': '""'},regex=True)
+            df[col]=df[col].astype(str).replace({r'"': '""'},regex=True)
             
         for col in df.columns:
             if 'date' in col.lower():
